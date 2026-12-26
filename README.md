@@ -57,14 +57,28 @@ See the [changelog](CHANGELOG.md) for pack revisions.
 
 ## Credits and licence
 
+The [licence notice](LICENSE.txt) assigns terms by file type.
+
+| Files | Terms |
+| --- | --- |
+| Code, documentation and **all JSON**, including biome manifests, Foundry wall data and example configurations | [MIT](LICENSE.txt) |
+| **PNG images only**, including textures, trees, rocks, undergrowth, the difficulty marker and all masks | [CC0 1.0 Universal](CC0-1.0.txt) |
+
+The two identifiers in the gem metadata describe different parts of the
+package. When redistributing the gem or a substantial portion of its
+MIT-covered files, include the copyright and permission notice in
+`LICENSE.txt`. You can reuse the PNGs separately without attribution
+under CC0.
+
+### Artwork provenance
+
 The [marked](assets/temperate-forest-trial/biome.json) and
 [unmarked](assets/temperate-forest-trial/unmarked.json) manifests record
 a credit for each material image and object variant, plus a SHA-256
 checksum for each file it uses. The source history below covers the
 `trial-6-woodland` and `trial-6-woodland-unmarked` revisions.
-No redistribution licence is specified for the pack as a whole.
 
-### Ground, path and marker
+#### Ground, path and marker
 
 - **Forest floor** — Neil Slater generated the source artwork in Midjourney
   and finished the seamless 2400 × 2400 px `forest-floor-02.png` in GIMP.
@@ -80,7 +94,7 @@ The path uses a 480 × 480 px Lanczos resize with the 8-bit sRGB channels
 scaled from 0–255 to 0–80 red, 0–85 green and 0–91 blue. The tile repeats
 five times along each axis to make the 2400 × 2400 px PNG.
 
-### Trees, rocks and undergrowth
+#### Trees, rocks and undergrowth
 
 Neil Slater used the image generator in Codex to create 24 illustrations
 for FoundryMap, using his own textures and earlier illustrations as style
@@ -98,7 +112,7 @@ PNGs at 100 px per five-foot square.
 | `fern` | 01–05 | Dogwood 01 guided ferns 01 and 02. Fern 03 reverses the sweep of 02. Clusters 04 and 05 draw on both originals. |
 | `bramble` | 05–07 | Three round patches based on earlier bramble studies. Study 02 supplied the leaf reference. |
 
-### Masks and walls
+#### Masks and walls
 
 FoundryMap preparation scripts produced the placement, foliage and difficulty
 masks and Foundry v12 wall coordinates for these variants. They used geometric

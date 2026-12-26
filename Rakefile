@@ -49,10 +49,11 @@ desc 'Check the built archive against the tracked pack and public files'
 task package_check: :build do
   package = Gem::Package.new(GEM_PATH)
   assets = IO.popen(%w[git ls-files -z -- assets], &:read).split("\0")
-  expected = assets + %w[CHANGELOG.md README.md lib/foundry_map-mixed_woodland.rb
+  expected = assets + %w[CHANGELOG.md README.md LICENSE.txt CC0-1.0.txt lib/foundry_map-mixed_woodland.rb
                          examples/bend.json examples/forest.json examples/junction.json]
   files = package.contents
   abort "Missing files: #{expected - files}\nUnexpected files: #{files - expected}" unless files.sort == expected.sort
+  abort 'Unexpected gem licences' unless package.spec.licenses.sort == %w[CC0-1.0 MIT]
   abort 'Unexpected runtime dependency' unless package.spec.runtime_dependencies.empty?
   abort 'Unexpected push host' unless package.spec.metadata['allowed_push_host'] == 'https://localhost.invalid'
 end
