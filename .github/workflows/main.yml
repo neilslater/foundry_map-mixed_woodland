@@ -30,14 +30,33 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Install native prerequisites
+        run: bash .github/setup-macos
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
 
-      - name: Run specs
-        run: bundle exec rake spec
+      - name: Test the minimum core
+        run: |
+          bundle exec ruby -rfoundry_map -e 'abort FoundryMap::VERSION unless FoundryMap::VERSION == "0.2.0"'
+          bundle exec rake spec
+
+      - name: Test the latest core after switching to RubyGems
+        env:
+          BUNDLE_FROZEN: "false"
+          BUNDLE_DEPLOYMENT: "false"
+        run: |
+          if grep -q 'neilslater/foundry_maps.git' Gemfile.lock; then
+            echo "Using the pinned core candidate until the first RubyGems release"
+            exit 0
+          fi
+          bundle update foundry_map
+          latest=$(ruby -e 'puts Gem.latest_version_for("foundry_map")')
+          bundle exec ruby -rfoundry_map -e 'abort FoundryMap::VERSION unless FoundryMap::VERSION == ARGV.fetch(0)' "$latest"
+          bundle exec rake spec
 
   quality:
     name: Quality
@@ -45,6 +64,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+
+      - name: Install native prerequisites
+        run: bash .github/setup-macos
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1

@@ -4,6 +4,9 @@ source 'https://rubygems.org'
 
 gemspec
 
+# Remove this development pin once core 0.2.0 is available from RubyGems.
+gem 'foundry_map', github: 'neilslater/foundry_maps', ref: 'e51340573e170390bcaa901fbfcd16985d9101be'
+
 gem 'bundler-audit', '~> 0.9', require: false
 gem 'irb'
 gem 'ncs_rubocop_conf',

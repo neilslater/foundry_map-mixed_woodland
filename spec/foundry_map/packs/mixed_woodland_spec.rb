@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe FoundryMap::MixedWoodland do
+RSpec.describe FoundryMap::Packs::MixedWoodland do
   describe '.example' do
     it 'defaults to the junction' do
       expect(described_class.example).to eq(described_class.example('junction'))
@@ -9,7 +9,7 @@ RSpec.describe FoundryMap::MixedWoodland do
     { 'junction' => 3, 'bend' => 2, 'forest' => 0 }.each do |name, count|
       it "loads the #{name} configuration", :aggregate_failures do
         path = described_class.example(name)
-        expect(path).to eq(File.expand_path("../../examples/#{name}.json", __dir__))
+        expect(path).to eq(File.expand_path("../../../examples/#{name}.json", __dir__))
         config = JSON.load_file(path)
         expect(config.fetch('format')).to eq('foundry-map/mixed-woodland-config@1')
         expect(config.fetch('branches').size).to eq(count)
@@ -24,15 +24,20 @@ RSpec.describe FoundryMap::MixedWoodland do
   describe '.manifest' do
     let(:marked) { JSON.load_file(described_class.manifest) }
     let(:unmarked) { JSON.load_file(described_class.manifest(markers: false)) }
-    let(:directory) { File.expand_path('../../assets/temperate-forest-trial', __dir__) }
+    let(:directory) { File.expand_path('../../../assets/mixed-woodland', __dir__) }
 
     it 'defaults to the marked biome' do
       expect(described_class.manifest).to eq(File.join(directory, 'biome.json'))
     end
 
+    it 'identifies the public woodland format and algorithm' do
+      expect(marked).to include('id' => 'mixed-woodland', 'format' => 'foundry-map/woodland-biome@1',
+                                'algorithm' => 'mixed-woodland@1')
+    end
+
     it 'shares all content except the revision and difficulty overlay', :aggregate_failures do
-      expect(marked.fetch('revision')).to eq('trial-6-woodland')
-      expect(unmarked.fetch('revision')).to eq('trial-6-woodland-unmarked')
+      expect(marked.fetch('revision')).to eq('mixed-woodland-1')
+      expect(unmarked.fetch('revision')).to eq('mixed-woodland-1-unmarked')
       expect(marked.fetch('materials').delete('difficulty_overlay')).to include('image')
       expect(unmarked.except('revision')).to eq(marked.except('revision'))
     end

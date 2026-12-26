@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = 'foundry_map-mixed_woodland'
-  spec.version = '0.1.0'
+  spec.version = '0.2.0'
   spec.summary = 'Prepared mixed woodland artwork, masks and example maps for FoundryMap.'
   spec.description = <<~DESCRIPTION
     #{spec.summary} The MIT licence covers the code, documentation and all JSON files.
@@ -17,6 +17,8 @@ Gem::Specification.new do |spec|
   spec.metadata['source_code_uri'] = spec.homepage
   spec.metadata['changelog_uri'] = "#{spec.homepage}/blob/main/CHANGELOG.md"
   spec.metadata['bug_tracker_uri'] = "#{spec.homepage}/issues"
+
+  spec.add_dependency 'foundry_map', '>= 0.2.0'
 
   spec.files = Dir['lib/**/*.rb', 'assets/**/*.{png,json}', 'examples/*.json'] +
                %w[README.md CHANGELOG.md LICENSE.txt CC0-1.0.txt]

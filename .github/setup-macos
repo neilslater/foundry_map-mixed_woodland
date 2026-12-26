@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+
+xcrun --find clang++
+brew install imagemagick pkg-config
+magick -size 1x1 xc:white webp:- | magick webp:- null:
+{
+  echo "PKG_CONFIG_PATH=$(brew --prefix)/lib/pkgconfig"
+  echo "BUNDLE_BUILD__RMAGICK=--with-opt-dir=$(brew --prefix)"
+} >> "$GITHUB_ENV"
