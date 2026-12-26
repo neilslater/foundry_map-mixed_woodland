@@ -5,8 +5,14 @@ Gem::Specification.new do |spec|
   spec.version = '0.1.0'
   spec.summary = 'Prepared mixed woodland artwork, masks and example maps for FoundryMap.'
   spec.authors = ['Neil Slater']
+  spec.homepage = 'https://github.com/neilslater/foundry_map-mixed_woodland'
   spec.required_ruby_version = '>= 3.3.0'
   spec.license = 'Nonstandard'
   spec.metadata['allowed_push_host'] = 'https://localhost.invalid'
-  spec.files = Dir['lib/**/*.rb', 'assets/**/*.{png,json}', 'examples/*.json', 'README.md']
+  spec.metadata['rubygems_mfa_required'] = 'true'
+  spec.metadata['source_code_uri'] = spec.homepage
+  spec.metadata['changelog_uri'] = "#{spec.homepage}/blob/main/CHANGELOG.md"
+  spec.metadata['bug_tracker_uri'] = "#{spec.homepage}/issues"
+
+  spec.files = Dir['lib/**/*.rb', 'assets/**/*.{png,json}', 'examples/*.json', 'README.md', 'CHANGELOG.md']
 end

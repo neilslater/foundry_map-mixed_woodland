@@ -1,0 +1,10 @@
+inherit_gem:
+  ncs_rubocop_conf:
+    - config/base.yml
+    - config/rake.yml
+    - config/rspec.yml
+
+# RuboCop rationale: The public require path matches the hyphenated gem name used by FoundryMap.
+Naming/FileName:
+  Exclude:
+    - lib/foundry_map-mixed_woodland.rb
