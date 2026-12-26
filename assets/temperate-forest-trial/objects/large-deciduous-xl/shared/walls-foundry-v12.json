@@ -1,0 +1,266 @@
+[
+  {
+    "c": [
+      532.0,
+      489.99999999999994,
+      526.4,
+      510.99999999999994
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      526.4,
+      510.99999999999994,
+      510.99999999999994,
+      526.4
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      510.99999999999994,
+      526.4,
+      489.99999999999994,
+      532.0
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      489.99999999999994,
+      532.0,
+      468.99999999999994,
+      526.4
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      468.99999999999994,
+      526.4,
+      453.59999999999997,
+      510.99999999999994
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      453.59999999999997,
+      510.99999999999994,
+      448.0,
+      489.99999999999994
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      448.0,
+      489.99999999999994,
+      453.59999999999997,
+      468.99999999999994
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      453.59999999999997,
+      468.99999999999994,
+      468.99999999999994,
+      453.59999999999997
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      468.99999999999994,
+      453.59999999999997,
+      489.99999999999994,
+      448.0
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      489.99999999999994,
+      448.0,
+      510.99999999999994,
+      453.59999999999997
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      510.99999999999994,
+      453.59999999999997,
+      526.4,
+      468.99999999999994
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      526.4,
+      468.99999999999994,
+      532.0,
+      489.99999999999994
+    ],
+    "move": 20,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  }
+]

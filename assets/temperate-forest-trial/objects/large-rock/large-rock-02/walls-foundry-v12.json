@@ -1,0 +1,266 @@
+[
+  {
+    "c": [
+      87,
+      60,
+      87,
+      76
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      87,
+      76,
+      73,
+      83
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      73,
+      83,
+      60,
+      87
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      60,
+      87,
+      44,
+      89
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      44,
+      89,
+      30,
+      77
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      30,
+      77,
+      36,
+      60
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      36,
+      60,
+      44,
+      51
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      44,
+      51,
+      50,
+      43
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      50,
+      43,
+      60,
+      32
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      60,
+      32,
+      73,
+      38
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      73,
+      38,
+      79,
+      49
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  },
+  {
+    "c": [
+      79,
+      49,
+      87,
+      60
+    ],
+    "move": 0,
+    "sight": 10,
+    "sound": 10,
+    "light": 20,
+    "dir": 0,
+    "door": 0,
+    "ds": 0,
+    "flags": {},
+    "threshold": {
+      "light": null,
+      "sight": null,
+      "sound": null,
+      "attenuation": false
+    }
+  }
+]

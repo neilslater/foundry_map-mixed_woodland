@@ -1,0 +1,814 @@
+{
+  "format": "local/forest-study@2",
+  "id": "temperate-forest-trial",
+  "revision": "trial-5-woodland",
+  "algorithm": "forest-path-study-2",
+  "render_layers": [
+    {
+      "id": "ground-object"
+    },
+    {
+      "id": "undergrowth"
+    },
+    {
+      "id": "canopy"
+    }
+  ],
+  "placement": {
+    "layers": [
+      {
+        "id": "ground-claim"
+      },
+      {
+        "id": "low-foliage"
+      },
+      {
+        "id": "high-foliage"
+      }
+    ],
+    "disallow_overlap": [
+      [
+        "ground-claim",
+        "ground-claim"
+      ],
+      [
+        "low-foliage",
+        "low-foliage"
+      ],
+      [
+        "high-foliage",
+        "high-foliage"
+      ]
+    ]
+  },
+  "materials": {
+    "ground": {
+      "provenance": "(c) Neil Slater",
+      "image": {
+        "path": "materials/ground/forest-floor-02.png",
+        "sha256": "1e441bf2058be3612a41185298b940126777ece30695db2c9219fb7c7e23fb88"
+      }
+    },
+    "path": {
+      "provenance": "Adapted from ambientCG Ground 049 A (https://ambientcg.com/view?id=Ground049A), CC0 1.0. Colour map resized, colour adjusted and tiled.",
+      "image": {
+        "path": "materials/path/forest-path-049a.png",
+        "sha256": "cf55b477b684c42ceef68df6623f73c445f27871fc514d6a85f8dc6d2c201c9d"
+      },
+      "texture_fraction": 0.2,
+      "floor_offset_8bit": -9
+    },
+    "difficulty_overlay": {
+      "provenance": "(c) Neil Slater",
+      "image": {
+        "path": "materials/overlays/difficult-01.png",
+        "sha256": "cde1ef685f31cedd2d5b8d822bc3bcd0e6570bda66c1e8f0520439993ce654e5"
+      }
+    },
+    "object_shadow": {
+      "color": "#182018",
+      "opacity": 0.55,
+      "spread_fraction": 0.044,
+      "minimum_spread_squares": 0.05,
+      "sigma_fraction": 0.072,
+      "minimum_sigma_squares": 0.09
+    },
+    "grass": {
+      "coverage": 0.13,
+      "light_preference": 0.8
+    }
+  },
+  "object_types": [
+    {
+      "id": "large-deciduous-xl",
+      "render_layer": "canopy",
+      "density_per_100_squares": 0.125,
+      "variants": [
+        {
+          "id": "large-deciduous-xl-01",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-deciduous-xl/large-deciduous-xl-01/image.png",
+            "sha256": "46aaded91634d5471dfbf1909f554ed504d007476166a2c19d384e5c8a1f00e4"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 7.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-deciduous-xl/shared/ground-claim.png",
+              "sha256": "2aa4b74f70357c4a90b7f08d154190e1a517f11f04d00ecc663bbf180f380747"
+            },
+            "low-foliage": {
+              "path": "objects/large-deciduous-xl/shared/foliage.png",
+              "sha256": "e23fd66c42aa5ac88b2d4534816bfe335b765b9d470e696c67840a31b5a8092f"
+            },
+            "high-foliage": {
+              "path": "objects/large-deciduous-xl/shared/foliage.png",
+              "sha256": "e23fd66c42aa5ac88b2d4534816bfe335b765b9d470e696c67840a31b5a8092f"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-deciduous-xl/shared/difficulty.png",
+            "sha256": "57b0942e4713cdfd958159df85ae15851ebf8c312cb5b5089e4941a0eb64b4c4"
+          },
+          "walls": {
+            "path": "objects/large-deciduous-xl/shared/walls-foundry-v12.json",
+            "sha256": "a0f9be6c6d312cf6d6de4a5fa7f5fe8be37302b5b738bb1290ecf1a7209a62f3"
+          }
+        },
+        {
+          "id": "large-deciduous-xl-03",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-deciduous-xl/large-deciduous-xl-03/image.png",
+            "sha256": "9af56141f76493ab42b1b0467ca8548367972435f5ec7d4a4056a07930405d7d"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 7.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-deciduous-xl/shared/ground-claim.png",
+              "sha256": "2aa4b74f70357c4a90b7f08d154190e1a517f11f04d00ecc663bbf180f380747"
+            },
+            "low-foliage": {
+              "path": "objects/large-deciduous-xl/shared/foliage.png",
+              "sha256": "e23fd66c42aa5ac88b2d4534816bfe335b765b9d470e696c67840a31b5a8092f"
+            },
+            "high-foliage": {
+              "path": "objects/large-deciduous-xl/shared/foliage.png",
+              "sha256": "e23fd66c42aa5ac88b2d4534816bfe335b765b9d470e696c67840a31b5a8092f"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-deciduous-xl/shared/difficulty.png",
+            "sha256": "57b0942e4713cdfd958159df85ae15851ebf8c312cb5b5089e4941a0eb64b4c4"
+          },
+          "walls": {
+            "path": "objects/large-deciduous-xl/shared/walls-foundry-v12.json",
+            "sha256": "a0f9be6c6d312cf6d6de4a5fa7f5fe8be37302b5b738bb1290ecf1a7209a62f3"
+          }
+        }
+      ],
+      "casts_shade": true
+    },
+    {
+      "id": "large-deciduous",
+      "render_layer": "canopy",
+      "density_per_100_squares": 3.875,
+      "variants": [
+        {
+          "id": "large-deciduous-01",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-deciduous/large-deciduous-01/image.png",
+            "sha256": "12b3fb621765459d84e6078690690e91d35285edd13bafc17c009cdfc7366c17"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 5.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-deciduous/shared/ground-claim.png",
+              "sha256": "ef708e15ebf4f9e65f6b455733ad6e1f24e242110b64fbc89d9c8595e72a9b43"
+            },
+            "low-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            },
+            "high-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-deciduous/shared/difficulty.png",
+            "sha256": "2591de768cdc5ee836172524ff24c95f0d3f0bf08f17fceb136abbd6616d6718"
+          },
+          "walls": {
+            "path": "objects/large-deciduous/shared/walls-foundry-v12.json",
+            "sha256": "b0d33c6785dcbc36f3d305b2e296b9319fff0f82d68c08769555666c969e035b"
+          }
+        },
+        {
+          "id": "large-deciduous-02",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-deciduous/large-deciduous-02/image.png",
+            "sha256": "10dc19f52ef213b6de5f5c84c73ac0654b85812da1dd129a3cd56bb3a028008e"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 5.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-deciduous/shared/ground-claim.png",
+              "sha256": "ef708e15ebf4f9e65f6b455733ad6e1f24e242110b64fbc89d9c8595e72a9b43"
+            },
+            "low-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            },
+            "high-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-deciduous/shared/difficulty.png",
+            "sha256": "2591de768cdc5ee836172524ff24c95f0d3f0bf08f17fceb136abbd6616d6718"
+          },
+          "walls": {
+            "path": "objects/large-deciduous/shared/walls-foundry-v12.json",
+            "sha256": "b0d33c6785dcbc36f3d305b2e296b9319fff0f82d68c08769555666c969e035b"
+          }
+        },
+        {
+          "id": "large-deciduous-03",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-deciduous/large-deciduous-03/image.png",
+            "sha256": "61dfd5bc64524056a80f80a322b987685e27bd79a81c340a6dfe9dc1a6b01806"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 5.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-deciduous/shared/ground-claim.png",
+              "sha256": "ef708e15ebf4f9e65f6b455733ad6e1f24e242110b64fbc89d9c8595e72a9b43"
+            },
+            "low-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            },
+            "high-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-deciduous/shared/difficulty.png",
+            "sha256": "2591de768cdc5ee836172524ff24c95f0d3f0bf08f17fceb136abbd6616d6718"
+          },
+          "walls": {
+            "path": "objects/large-deciduous/shared/walls-foundry-v12.json",
+            "sha256": "b0d33c6785dcbc36f3d305b2e296b9319fff0f82d68c08769555666c969e035b"
+          }
+        },
+        {
+          "id": "large-deciduous-04",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-deciduous/large-deciduous-04/image.png",
+            "sha256": "34fab782bbd57b25d49316b3d2d788604ebc277c3d5fc2046c0736a4b19e8653"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 5.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-deciduous/shared/ground-claim.png",
+              "sha256": "ef708e15ebf4f9e65f6b455733ad6e1f24e242110b64fbc89d9c8595e72a9b43"
+            },
+            "low-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            },
+            "high-foliage": {
+              "path": "objects/large-deciduous/shared/foliage.png",
+              "sha256": "145bbc0609f7646bea4fe47b13403098e596b6f17b763dbc52b00affb3f12292"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-deciduous/shared/difficulty.png",
+            "sha256": "2591de768cdc5ee836172524ff24c95f0d3f0bf08f17fceb136abbd6616d6718"
+          },
+          "walls": {
+            "path": "objects/large-deciduous/shared/walls-foundry-v12.json",
+            "sha256": "b0d33c6785dcbc36f3d305b2e296b9319fff0f82d68c08769555666c969e035b"
+          }
+        }
+      ],
+      "casts_shade": true
+    },
+    {
+      "id": "small-deciduous",
+      "render_layer": "canopy",
+      "density_per_100_squares": 6.0,
+      "variants": [
+        {
+          "id": "small-deciduous-01",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/small-deciduous/small-deciduous-01/image.png",
+            "sha256": "87c1de82f9ae0c25b7f0e78942d04fa5d41bf64e0c24410a6256b45ac69b3ce2"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 3.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/small-deciduous/shared/ground-claim.png",
+              "sha256": "292682e0dfecbf62d5a8fd770ed174f900975afe6fbb4a7b5d8ca9a9a3dd7e44"
+            },
+            "low-foliage": {
+              "path": "objects/small-deciduous/shared/foliage.png",
+              "sha256": "83794e29824d7bd751901c53f04fb9c52f9164d353f559044908824968aaaa41"
+            }
+          },
+          "difficulty": {
+            "path": "objects/small-deciduous/shared/difficulty.png",
+            "sha256": "aaac618e4253320671a34da747c07c0f09976fb065fce9ac4c8b7d29138ccd14"
+          },
+          "walls": {
+            "path": "objects/small-deciduous/shared/walls-foundry-v12.json",
+            "sha256": "15869ebcc90594d745fdb6af8acd9216eb5dcefad3f49de8474deac8cc046783"
+          }
+        },
+        {
+          "id": "small-deciduous-02",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/small-deciduous/small-deciduous-02/image.png",
+            "sha256": "69cd0fc84c72fb1fcecf66576c5adb3cf5e49b85441b7837841252543a762e78"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 3.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/small-deciduous/shared/ground-claim.png",
+              "sha256": "292682e0dfecbf62d5a8fd770ed174f900975afe6fbb4a7b5d8ca9a9a3dd7e44"
+            },
+            "low-foliage": {
+              "path": "objects/small-deciduous/shared/foliage.png",
+              "sha256": "83794e29824d7bd751901c53f04fb9c52f9164d353f559044908824968aaaa41"
+            }
+          },
+          "difficulty": {
+            "path": "objects/small-deciduous/shared/difficulty.png",
+            "sha256": "aaac618e4253320671a34da747c07c0f09976fb065fce9ac4c8b7d29138ccd14"
+          },
+          "walls": {
+            "path": "objects/small-deciduous/shared/walls-foundry-v12.json",
+            "sha256": "15869ebcc90594d745fdb6af8acd9216eb5dcefad3f49de8474deac8cc046783"
+          }
+        }
+      ],
+      "casts_shade": true
+    },
+    {
+      "id": "large-rock",
+      "render_layer": "ground-object",
+      "density_per_100_squares": 2.5,
+      "variants": [
+        {
+          "id": "large-rock-01",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-rock/large-rock-01/image.png",
+            "sha256": "45b91e3bdbb7c8cfd9ea5aaf04c983fcfe64d877a05ec26045564d09c8a60835"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.6,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-rock/large-rock-01/ground-claim.png",
+              "sha256": "6a3a8972c71a87fbb5699a9ec7d8c12ca6b133905f68610b7de75a17930d3766"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-rock/large-rock-01/difficulty.png",
+            "sha256": "3eafa4ec3a32eea0bf9735f7d532460323cf0bfd272efba14b81ae5da4127869"
+          },
+          "walls": {
+            "path": "objects/large-rock/large-rock-01/walls-foundry-v12.json",
+            "sha256": "0d73abd08eed6b60b095d7ce41d75e9a0f28ebdd4fea30621656955afbc738da"
+          }
+        },
+        {
+          "id": "large-rock-02",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-rock/large-rock-02/image.png",
+            "sha256": "62980dbfb61093b9ef332e4142ddfc40a8eaba4a14c2765939465659c557e0df"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 0.8,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-rock/large-rock-02/ground-claim.png",
+              "sha256": "3ca0a383497b8ffca55ab5c95bf61d7a4b117acc1a6716dd3cca68dea4526d85"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-rock/large-rock-02/difficulty.png",
+            "sha256": "3c0343f6d4edd0d17b480d54ab131a973a83cbda3491438a9d44db91b064fc47"
+          },
+          "walls": {
+            "path": "objects/large-rock/large-rock-02/walls-foundry-v12.json",
+            "sha256": "d5594dfd38f8c12db1cee966a7e7753f4213831821401ec83f7f08694aefa0c3"
+          }
+        },
+        {
+          "id": "large-rock-03",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-rock/large-rock-03/image.png",
+            "sha256": "3fc3dd142222427594421a70ef64e5d0acdd14e314efd8a5a35964f9d2217706"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-rock/large-rock-03/ground-claim.png",
+              "sha256": "f51f46fea016f63681263113708721b452a3925a4866b82ebd92298d8fdd8e0f"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-rock/large-rock-03/difficulty.png",
+            "sha256": "270a4597565171088c040b0424e9f0e453ca227ade89f849db38184e0e2d369e"
+          },
+          "walls": {
+            "path": "objects/large-rock/large-rock-03/walls-foundry-v12.json",
+            "sha256": "8ef6ada1df4994a85cadda90f8167b2a08e0fbda9172bc38abe3698a6d02e81b"
+          }
+        },
+        {
+          "id": "large-rock-04",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/large-rock/large-rock-04/image.png",
+            "sha256": "adea3193c28353c23b2595302dd60de9025548fc350c93d563cd44ffe91aeb8a"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 2.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/large-rock/large-rock-04/ground-claim.png",
+              "sha256": "311800c0bca370bcb9151a17d30e80224f9f23212a24996e5be75afb2b67e670"
+            }
+          },
+          "difficulty": {
+            "path": "objects/large-rock/large-rock-04/difficulty.png",
+            "sha256": "def8ad4998a01ba5604ad0c9e775f5ea10a981086686927426fb341bf9e7ae13"
+          },
+          "walls": {
+            "path": "objects/large-rock/large-rock-04/walls-foundry-v12.json",
+            "sha256": "802028f3564f2568b6ac21100e511d6a39d081f0935c994e3a7848bb82076b1b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bramble",
+      "render_layer": "undergrowth",
+      "density_per_100_squares": 2.0,
+      "light_preference": 0.7,
+      "variants": [
+        {
+          "id": "bramble-05",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/bramble/bramble-05/image.png",
+            "sha256": "d4c811856dce5602c64dd91ac3d2302f7a46ce9d5f3ee2d637b7c30304870b98"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.6,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/bramble/bramble-05/ground-claim.png",
+              "sha256": "211a98bd00c5db66fbedaff0dc0589168b2fbb5810dddbf186e8e5150966fa6b"
+            }
+          },
+          "difficulty": {
+            "path": "objects/bramble/bramble-05/difficulty.png",
+            "sha256": "814a739c82b3775969a9a6346006f045a0f919feed50af36d7703e99913773d7"
+          }
+        },
+        {
+          "id": "bramble-06",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/bramble/bramble-06/image.png",
+            "sha256": "17f916a32547d9c3c27e08e84525fb1af5a53f26ca35e803252a11938ad43649"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 2.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/bramble/bramble-06/ground-claim.png",
+              "sha256": "3cab5c5475f6a592c2d5c345a71855b9ff04ddbc2eff411f23febb187b6cb599"
+            }
+          },
+          "difficulty": {
+            "path": "objects/bramble/bramble-06/difficulty.png",
+            "sha256": "a24131cbbcf9d4a35ac39878cf4d8a4e3474764fa5f8dccf39c16d8814917bba"
+          }
+        },
+        {
+          "id": "bramble-07",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/bramble/bramble-07/image.png",
+            "sha256": "9aa65952e8b4f88f8db62b598100a76a59ddcfe9acf886e0760e1f034cec63d5"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 2.4,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/bramble/bramble-07/ground-claim.png",
+              "sha256": "9b8a79376024aea3bf09cf3e2cf41d57a97ba4179307f5f631ce59ae89f3115a"
+            }
+          },
+          "difficulty": {
+            "path": "objects/bramble/bramble-07/difficulty.png",
+            "sha256": "32f85b2131f707e8ab68d8725182341f7161b3b4e3a671bd33e4390732f369ac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "low-shrub",
+      "render_layer": "undergrowth",
+      "density_per_100_squares": 16.0,
+      "variants": [
+        {
+          "id": "low-shrub-01",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/low-shrub/low-shrub-01/image.png",
+            "sha256": "a3033b44afbc9386784219247a67e8384768912c7ae1c4674209de69c55f92ce"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/low-shrub/low-shrub-01/ground-claim.png",
+              "sha256": "3772c09b3be22fc3745da38bf8742482f2fb0d323c5b62b57ae2781e9e1ceb63"
+            }
+          },
+          "difficulty": {
+            "path": "objects/low-shrub/low-shrub-01/difficulty.png",
+            "sha256": "89272e49cab04777d273bd221be7c3261557c9b5d25c396e6dbe8862a4305e65"
+          },
+          "walls": {
+            "path": "objects/low-shrub/low-shrub-01/walls-foundry-v12.json",
+            "sha256": "ea571f5ba94f4b285adb65f0ca0fc1ad5716b750155b890277d916003318e812"
+          }
+        },
+        {
+          "id": "low-shrub-02",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/low-shrub/low-shrub-02/image.png",
+            "sha256": "7c1ea9935948c035383571592c1f8e7dfed3aa3e4ad97c668efc0e4c3e6d6130"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/low-shrub/low-shrub-02/ground-claim.png",
+              "sha256": "857ce0f8665fd770be7ff1edf8b79c2f3c9a4a9fe55a26cff35417378415ca6b"
+            }
+          },
+          "difficulty": {
+            "path": "objects/low-shrub/low-shrub-02/difficulty.png",
+            "sha256": "f3a9d2dc44a9bbedf9e1d2c3361b8c09c2e16b0ca9cff1516c7cc89923438983"
+          },
+          "walls": {
+            "path": "objects/low-shrub/low-shrub-02/walls-foundry-v12.json",
+            "sha256": "5b9b5de475665cb5f3cc3ba52029d74187b4c2f78bd9340ab5be948d4bfa9a62"
+          }
+        },
+        {
+          "id": "low-shrub-03",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/low-shrub/low-shrub-03/image.png",
+            "sha256": "eaa391a76c77465f2ad1fce10b16c5b781ea03fcb040a925645dfa7df8289ac7"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/low-shrub/low-shrub-03/ground-claim.png",
+              "sha256": "37b4d990a04a7044740b8f14bf141b1b169601a0cee012c269b3d72a9872f632"
+            }
+          },
+          "difficulty": {
+            "path": "objects/low-shrub/low-shrub-03/difficulty.png",
+            "sha256": "2b8bb20e70f66ff6053d6f754d224b819f0afd78070b9f18c7720e377f65f3ff"
+          },
+          "walls": {
+            "path": "objects/low-shrub/low-shrub-03/walls-foundry-v12.json",
+            "sha256": "e824d72ef66d31f37463886b2482047861613630958cadfb1047feb29f9a2dd3"
+          }
+        },
+        {
+          "id": "low-shrub-04",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/low-shrub/low-shrub-04/image.png",
+            "sha256": "3f9cd347a22b8d1440f917dde2dcb6c29cfb5a71dc904b77a8870a871b38db37"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/low-shrub/low-shrub-04/ground-claim.png",
+              "sha256": "722b652330eb2a19ca36324eb20a98dc57eb11392963f2ffe8c7ee903594f96f"
+            }
+          },
+          "difficulty": {
+            "path": "objects/low-shrub/low-shrub-04/difficulty.png",
+            "sha256": "46fe850247109905698d21f17a22a9cdf035f51f1eee7af52dc848a346383462"
+          },
+          "walls": {
+            "path": "objects/low-shrub/low-shrub-04/walls-foundry-v12.json",
+            "sha256": "3a22b0dc6105610c1618b0262a3fb8b8de6e7236d36e5e6709250ac292ae84dc"
+          }
+        },
+        {
+          "id": "low-shrub-05",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/low-shrub/low-shrub-05/image.png",
+            "sha256": "f6a45d9cb72b5c080b47be5431e913acd21b0850bdb03efef77773b66f346c6d"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/low-shrub/low-shrub-05/ground-claim.png",
+              "sha256": "80ecd054d1e7715813ded3419988a927a4d7ee02f2e76025272a9113c5fcdefe"
+            }
+          },
+          "difficulty": {
+            "path": "objects/low-shrub/low-shrub-05/difficulty.png",
+            "sha256": "760d83d7a58fdd090502ed2d6af44117c27b6c7c302b84ad3907a29523241169"
+          }
+        },
+        {
+          "id": "low-shrub-06",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/low-shrub/low-shrub-06/image.png",
+            "sha256": "c64d39030a3c6fb4015aa60a021e9c6d9b1eb8d6ca4b7b8878b166cd7593e5ac"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/low-shrub/low-shrub-06/ground-claim.png",
+              "sha256": "63adb1affa50b64ab949f4a526373a616efabbf8721170789db6e1b96c3fbfd7"
+            }
+          },
+          "difficulty": {
+            "path": "objects/low-shrub/low-shrub-06/difficulty.png",
+            "sha256": "21032e4f9ec53fbcd90b9cb5d46827e2dde87a7ef80d441f6be7636003e05b07"
+          },
+          "walls": {
+            "path": "objects/low-shrub/low-shrub-06/walls-foundry-v12.json",
+            "sha256": "845b51f16ba7f7306759774295bbd7950a5c007e5a25e8817b4022ba9ac076d4"
+          }
+        }
+      ],
+      "light_preference": 0.7
+    },
+    {
+      "id": "fern",
+      "render_layer": "undergrowth",
+      "density_per_100_squares": 6.0,
+      "light_preference": -0.7,
+      "variants": [
+        {
+          "id": "fern-01",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/fern/fern-01/image.png",
+            "sha256": "432310914679a30a54d06715f2a60f26c380cff1f8b27d98eeb625c4ed1e16ee"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 0.6,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/fern/fern-01/ground-claim.png",
+              "sha256": "19547b172c1cc27df786ed2ab80e4acb65f703503c469e7684a7da773a16d113"
+            }
+          }
+        },
+        {
+          "id": "fern-02",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/fern/fern-02/image.png",
+            "sha256": "683861df40e9182a26866981b455c46add1027251c40010fc3aabdc7eb31b33c"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/fern/fern-02/ground-claim.png",
+              "sha256": "19547b172c1cc27df786ed2ab80e4acb65f703503c469e7684a7da773a16d113"
+            }
+          }
+        },
+        {
+          "id": "fern-03",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/fern/fern-03/image.png",
+            "sha256": "0758bdffc5fcecb9aca8be2f40a3a2a47326524925ae57f75f12eab4b1846afc"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.0,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/fern/fern-03/ground-claim.png",
+              "sha256": "19547b172c1cc27df786ed2ab80e4acb65f703503c469e7684a7da773a16d113"
+            }
+          }
+        },
+        {
+          "id": "fern-04",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/fern/fern-04/image.png",
+            "sha256": "1007ab2ac98ae3627deca265592924bc5ab771822e1a025f9a33cb899b106f14"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.2,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/fern/fern-04/ground-claim.png",
+              "sha256": "d1d829a7eb576e7061f0730087a7b325e3ea92a8b4d5e4e8869920d317284f65"
+            }
+          }
+        },
+        {
+          "id": "fern-05",
+          "revision": "1",
+          "provenance": "(c) Neil Slater (AI generated)",
+          "image": {
+            "path": "objects/fern/fern-05/image.png",
+            "sha256": "35c371cb6ab4579586d4b81317cb799cc139f8b26a88fcce8322c45cf9335893"
+          },
+          "native_pixels_per_square": 100,
+          "anchor": "center",
+          "width_squares": 1.4,
+          "placement_masks": {
+            "ground-claim": {
+              "path": "objects/fern/fern-05/ground-claim.png",
+              "sha256": "68bbbd322f36057ff4762f9009cc8082d5823d73b97fbc3d79687e2465156aba"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

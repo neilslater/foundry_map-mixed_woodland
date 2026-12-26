@@ -1,0 +1,26 @@
+{
+  "format": "foundry-map/mixed-woodland-config@1",
+  "seed": 42,
+  "scene_name": "Bend",
+  "map": {
+    "width_squares": 40,
+    "height_squares": 40,
+    "pixels_per_square": 100,
+    "grid_distance": 5,
+    "grid_units": "ft"
+  },
+  "branches": [
+    {
+      "id": "b0",
+      "bearing_degrees": 315,
+      "width_squares": 2,
+      "windiness": 75
+    },
+    {
+      "id": "b1",
+      "bearing_degrees": 120,
+      "width_squares": 2,
+      "windiness": 75
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "format": "foundry-map/mixed-woodland-config@1",
+  "seed": 42,
+  "scene_name": "Forest",
+  "map": {
+    "width_squares": 40,
+    "height_squares": 40,
+    "pixels_per_square": 100,
+    "grid_distance": 5,
+    "grid_units": "ft"
+  },
+  "branches": []
+}
