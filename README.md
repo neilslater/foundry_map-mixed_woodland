@@ -57,14 +57,51 @@ See the [changelog](CHANGELOG.md) for pack revisions.
 
 ## Credits and licence
 
-The [manifest](assets/temperate-forest-trial/biome.json) credits Neil Slater
-and identifies AI-generated artwork. The path texture
-`forest-path-049a.png` is adapted from [Ground 049 A by ambientCG](https://ambientcg.com/view?id=Ground049A)
-under [CC0 1.0](https://docs.ambientcg.com/license/). No redistribution
-licence is specified for the pack as a whole.
+The [marked](assets/temperate-forest-trial/biome.json) and
+[unmarked](assets/temperate-forest-trial/unmarked.json) manifests record
+a credit for each material image and object variant, plus a SHA-256
+checksum for each file it uses. The source history below covers the
+`trial-6-woodland` and `trial-6-woodland-unmarked` revisions.
+No redistribution licence is specified for the pack as a whole.
 
-The source was `Ground049A_1K-JPG_Color.jpg` (SHA-256
+### Ground, path and marker
+
+- **Forest floor** — Neil Slater generated the source artwork in Midjourney
+  and finished the seamless 2400 × 2400 px `forest-floor-02.png` in GIMP.
+- **Difficulty marker** — Neil Slater made the white D in GIMP. Only the
+  marked manifest uses the transparent 100 × 100 px `difficult-01.png`.
+- **Path** — `forest-path-049a.png` is adapted from
+  [Ground 049 A by ambientCG](https://ambientcg.com/view?id=Ground049A)
+  under [CC0 1.0](https://docs.ambientcg.com/license/).
+
+The path source was `Ground049A_1K-JPG_Color.jpg` (SHA-256
 `5d2afdae5a5a5657f838ee685caad7bb8877d3545df2213cb90060b99e6fa94e`).
 The path uses a 480 × 480 px Lanczos resize with the 8-bit sRGB channels
 scaled from 0–255 to 0–80 red, 0–85 green and 0–91 blue. The tile repeats
 five times along each axis to make the 2400 × 2400 px PNG.
+
+### Trees, rocks and undergrowth
+
+Neil Slater used the image generator in Codex to create 24 illustrations
+for FoundryMap, using his own textures and earlier illustrations as style
+references. Two enlarged oaks bring the total to 26 variants. The project
+retains the prompts separately. The gem includes the prepared transparent
+PNGs at 100 px per five-foot square.
+
+| Manifest type | Variant numbers | Source and preparation |
+| --- | --- | --- |
+| `large-deciduous` | 01–04 | Four oak crowns. Oak 01 guided the other three. |
+| `large-deciduous-xl` | 01, 03 | Lanczos enlargements of large oaks 01 and 03 from 700 × 700 to 980 × 980 px. |
+| `small-deciduous` | 01–02 | Large oak 01 guided small oak 01, which guided 02. |
+| `large-rock` | 01–04 | A preview of an oak and shrub guided rock 01. Rocks 02–04 used rock 01 as their reference. |
+| `low-shrub` | 01–06 | Six dogwoods. The first used oak 01 as a reference. The first two guided 03–06. |
+| `fern` | 01–05 | Dogwood 01 guided ferns 01 and 02. Fern 03 reverses the sweep of 02. Clusters 04 and 05 draw on both originals. |
+| `bramble` | 05–07 | Three round patches based on earlier bramble studies. Study 02 supplied the leaf reference. |
+
+### Masks and walls
+
+FoundryMap preparation scripts produced the placement, foliage and difficulty
+masks and Foundry v12 wall coordinates for these variants. They used geometric
+discs for trees and fern roots, artwork silhouettes for rocks and brambles,
+and fitted polygons for dogwoods. The manifests link each variant to its
+supporting files, including the masks and walls shared by oaks of one size.
