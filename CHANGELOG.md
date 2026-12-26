@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Replace the path texture with a CC0 adaptation of ambientCG Ground 049 A
+  in `trial-6-woodland` and `trial-6-woodland-unmarked`. Path appearance and
+  manifest digests change. The trail geometry and terrain rules are unchanged.
+
 - Add development setup, continuous integration and package integrity checks.
 
 ## 0.1.0 (local build)

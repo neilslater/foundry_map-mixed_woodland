@@ -31,10 +31,16 @@ RSpec.describe FoundryMap::MixedWoodland do
     end
 
     it 'shares all content except the revision and difficulty overlay', :aggregate_failures do
-      expect(marked.fetch('revision')).to eq('trial-5-woodland')
-      expect(unmarked.fetch('revision')).to eq('trial-5-woodland-unmarked')
+      expect(marked.fetch('revision')).to eq('trial-6-woodland')
+      expect(unmarked.fetch('revision')).to eq('trial-6-woodland-unmarked')
       expect(marked.fetch('materials').delete('difficulty_overlay')).to include('image')
       expect(unmarked.except('revision')).to eq(marked.except('revision'))
+    end
+
+    it 'credits the source of the path texture', :aggregate_failures do
+      path = marked.fetch('materials').fetch('path')
+      expect(path.fetch('image').fetch('path')).to eq('materials/path/forest-path-049a.png')
+      expect(path.fetch('provenance')).to include('https://ambientcg.com/view?id=Ground049A', 'CC0 1.0')
     end
 
     it 'includes all prepared variants' do

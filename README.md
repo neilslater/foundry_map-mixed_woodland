@@ -58,4 +58,13 @@ See the [changelog](CHANGELOG.md) for pack revisions.
 ## Credits and licence
 
 The [manifest](assets/temperate-forest-trial/biome.json) credits Neil Slater
-and identifies AI-generated artwork. No redistribution licence is specified.
+and identifies AI-generated artwork. The path texture
+`forest-path-049a.png` is adapted from [Ground 049 A by ambientCG](https://ambientcg.com/view?id=Ground049A)
+under [CC0 1.0](https://docs.ambientcg.com/license/). No redistribution
+licence is specified for the pack as a whole.
+
+The source was `Ground049A_1K-JPG_Color.jpg` (SHA-256
+`5d2afdae5a5a5657f838ee685caad7bb8877d3545df2213cb90060b99e6fa94e`).
+The path uses a 480 × 480 px Lanczos resize with the 8-bit sRGB channels
+scaled from 0–255 to 0–80 red, 0–85 green and 0–91 blue. The tile repeats
+five times along each axis to make the 2400 × 2400 px PNG.
