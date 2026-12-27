@@ -1,8 +1,8 @@
 {
-  "format": "local/forest-study@2",
-  "id": "temperate-forest-trial",
-  "revision": "trial-6-woodland",
-  "algorithm": "forest-path-study-2",
+  "format": "foundry-map/woodland-biome@1",
+  "id": "mixed-woodland",
+  "revision": "mixed-woodland-1",
+  "algorithm": "mixed-woodland@1",
   "render_layers": [
     {
       "id": "ground-object"

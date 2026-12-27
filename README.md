@@ -7,33 +7,54 @@ live in the core gem.
 
 ## Use the pack
 
-The companion requires Ruby 3.3 or newer and has no runtime dependencies.
-To install from a checkout, run the following from the repository root.
+Install Ruby 3.3 or later, a C++17 compiler and make, and ImageMagick 7
+with PNG, WebP and pkg-config. On macOS, install Xcode Command Line Tools
+and run `brew install imagemagick pkg-config`.
 
-```sh
-mkdir -p pkg
-gem build foundry_map-mixed_woodland.gemspec --output pkg/foundry_map-mixed_woodland-0.1.0.gem
-gem install --local pkg/foundry_map-mixed_woodland-0.1.0.gem
-```
+The 0.2.0 gems are in preparation. Before publication, use both development
+branches in your application's Gemfile and run `bundle install`.
 
 ```ruby
+gem 'foundry_map', github: 'neilslater/foundry_maps', branch: 'woodland-companion-releases'
+gem 'foundry_map-mixed_woodland', github: 'neilslater/foundry_map-mixed_woodland', branch: 'woodland-companion-releases'
+```
+
+Once published, pin the tested pair with `gem 'foundry_map', '0.2.0'` and
+`gem 'foundry_map-mixed_woodland', '0.2.0'`. Keep your application lockfile.
+The companion requires core 0.2.0 or later and loads it automatically.
+Test upgrades before adopting them because the interfaces are experimental.
+
+```ruby
+require 'foundry_map'
 require 'foundry_map-mixed_woodland'
 
-woodland = FoundryMap::MixedWoodland
-puts woodland.manifest
-puts woodland.example('junction')
+pack = FoundryMap::Packs::MixedWoodland
+inputs = { biome: pack.manifest, config: pack.example('junction') }
+identity = FoundryMap::MixedWoodland.validate(**inputs)
+puts identity.fetch('sha256')
+generator = FoundryMap::MixedWoodland.new(**inputs)
 ```
+
+If migrating from a local trial, move `.manifest` and `.example` from
+`FoundryMap::MixedWoodland` to `FoundryMap::Packs::MixedWoodland`.
+Use the returned paths for the CLI's `--biome` and `--config` options.
+Core also accepts custom compatible packs. Validation checks all resources
+and returns the biome identity without rendering. If a pair is unsupported,
+check the reported format and algorithm, then restore a tested gem pair.
 
 Choose `junction` for three approaches, `bend` for a turn, or `forest` for
 unbroken woodland. Both manifests share 26 prepared variants. The default
 manifest includes the difficulty marker. Use `manifest(markers: false)` and
 omit both difficulty image arguments to keep terrain data without a visible tile.
 
-To generate a map, install `foundry_map` separately and require it alongside
-this gem. See the [woodland guide](https://github.com/neilslater/foundry_maps/blob/main/examples/mixed-woodland.md)
-for a complete Ruby example and Foundry import instructions.
+See the [woodland guide](https://github.com/neilslater/foundry_maps/blob/e51340573e170390bcaa901fbfcd16985d9101be/examples/mixed-woodland.md)
+for CLI and Ruby use and Foundry import instructions. Retain both gem
+versions, the biome digest, configuration, seed and rendering stack for replay.
 
 ## Development
+
+The development bundle pins the core candidate by commit until 0.2.0
+is published. The packaged gem depends only on the minimum core version.
 
 ```sh
 bin/setup
@@ -44,11 +65,14 @@ The default task runs RSpec with 95% minimum line and branch coverage,
 RuboCop and its exception audit, YARD documentation checks, an updated
 dependency audit and package inspection. The specs check the examples,
 compare both manifests and verify the SHA-256 checksums of the artwork,
-masks and wall files. Run `bundle exec rake spec` for the specs alone or
+masks and wall files. Integration specs use core to validate all six
+manifest and example combinations and check both require orders. Run `bundle exec rake spec` for the specs alone or
 `bundle exec rake package_check` to build and inspect the gem in `pkg/`.
 
 CI runs on pushes to main, pull requests and a monthly schedule. It tests
-Ruby 3.3, 3.4 and 4.0 on macOS and runs quality checks once on Ruby 4.0.
+Ruby 3.3, 3.4 and 4.0 on macOS with the minimum core and runs quality
+checks once on Ruby 4.0. After the Git pin is removed, CI also resolves
+the latest released core and verifies the loaded version before testing.
 The shared `ncs_rubocop_conf` v0.2.1 policy supplies the base, Rake and
 RSpec profiles. Discuss any lint exceptions with the maintainer and record
 each approved exception with an immediately preceding `# RuboCop rationale:`.
@@ -70,13 +94,21 @@ MIT-covered files, include the copyright and permission notice in
 `LICENSE.txt`. You can reuse the PNGs separately without attribution
 under CC0.
 
+### Sharing generated maps
+
+The supplied artwork needs no attribution when sharing rendered WebPs.
+Check the terms of any other assets you add. Foundry Scenes include
+transformed wall data and generation metadata includes the normalised
+configuration. We recommend distributing `LICENSE.txt` alongside Scenes
+with pack walls or metadata based on the included examples.
+
 ### Artwork provenance
 
-The [marked](assets/temperate-forest-trial/biome.json) and
-[unmarked](assets/temperate-forest-trial/unmarked.json) manifests record
+The [marked](assets/mixed-woodland/biome.json) and
+[unmarked](assets/mixed-woodland/unmarked.json) manifests record
 a credit for each material image and object variant, plus a SHA-256
 checksum for each file it uses. The source history below covers the
-`trial-6-woodland` and `trial-6-woodland-unmarked` revisions.
+`mixed-woodland-1` and `mixed-woodland-1-unmarked` revisions.
 
 #### Ground, path and marker
 

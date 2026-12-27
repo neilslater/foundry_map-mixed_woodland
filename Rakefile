@@ -54,7 +54,8 @@ task package_check: :build do
   files = package.contents
   abort "Missing files: #{expected - files}\nUnexpected files: #{files - expected}" unless files.sort == expected.sort
   abort 'Unexpected gem licences' unless package.spec.licenses.sort == %w[CC0-1.0 MIT]
-  abort 'Unexpected runtime dependency' unless package.spec.runtime_dependencies.empty?
+  core = Gem::Dependency.new('foundry_map', '>= 0.2.0')
+  abort 'Expected only foundry_map >= 0.2.0 at runtime' unless package.spec.runtime_dependencies == [core]
   abort 'Unexpected push host' unless package.spec.metadata['allowed_push_host'] == 'https://localhost.invalid'
 end
 
