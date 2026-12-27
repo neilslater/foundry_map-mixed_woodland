@@ -2,6 +2,11 @@
 
 ## 0.2.0 (unreleased)
 
+- Generate a woodland junction, a bend in a trail or an unbroken forest
+  with the three example configurations. The README walks through making
+  a map in Ruby and importing it into Foundry VTT v12.
+- Rename the default example Scene to `Woodland Junction`. The junction
+  keeps its seed, layout, background, walls and difficulty markers.
 - Require `foundry_map >= 0.2.0`. Loading the companion also loads the
   generator. Move `.manifest` and `.example` calls from
   `FoundryMap::MixedWoodland` to `FoundryMap::Packs::MixedWoodland`.
@@ -32,5 +37,5 @@ to the final local build before migration, after the texture replacement.
 ## 0.1.0 (local build)
 
 - Supply the `trial-5-woodland` and `trial-5-woodland-unmarked` manifests,
-  26 shared variants and three example maps for FoundryMap.
+  26 shared variants and three example configurations for FoundryMap.
 - Provide paths to the manifests and examples without loading the generator.

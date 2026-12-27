@@ -2,8 +2,9 @@
 
 RSpec.describe FoundryMap::Packs::MixedWoodland do
   describe '.example' do
-    it 'defaults to the junction' do
+    it 'defaults to the Woodland Junction encounter', :aggregate_failures do
       expect(described_class.example).to eq(described_class.example('junction'))
+      expect(JSON.load_file(described_class.example).fetch('scene_name')).to eq('Woodland Junction')
     end
 
     { 'junction' => 3, 'bend' => 2, 'forest' => 0 }.each do |name, count|

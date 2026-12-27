@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/neilslater/foundry_maps.git
-  revision: e51340573e170390bcaa901fbfcd16985d9101be
-  ref: e51340573e170390bcaa901fbfcd16985d9101be
+  revision: 6d934e4031ee72c7fd6a7b93fa71e713c353c6e0
+  ref: 6d934e4031ee72c7fd6a7b93fa71e713c353c6e0
   specs:
     foundry_map (0.2.0)
       nanoid (>= 2.0, < 3.0)
