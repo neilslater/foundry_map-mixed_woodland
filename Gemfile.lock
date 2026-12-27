@@ -1,13 +1,4 @@
 GIT
-  remote: https://github.com/neilslater/foundry_maps.git
-  revision: 6d934e4031ee72c7fd6a7b93fa71e713c353c6e0
-  ref: 6d934e4031ee72c7fd6a7b93fa71e713c353c6e0
-  specs:
-    foundry_map (0.2.0)
-      nanoid (>= 2.0, < 3.0)
-      rmagick (>= 6.1)
-
-GIT
   remote: https://github.com/neilslater/ncs_rubocop_conf.git
   revision: 2357caa8f891e93a515611b68a394ccd5a66f4e5
   tag: v0.2.1
@@ -32,6 +23,9 @@ GEM
       thor (~> 1.0)
     diff-lcs (1.6.2)
     erb (6.0.7)
+    foundry_map (0.2.0)
+      nanoid (>= 2.0, < 3.0)
+      rmagick (>= 6.1)
     io-console (0.9.5)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -121,7 +115,6 @@ PLATFORMS
 
 DEPENDENCIES
   bundler-audit (~> 0.9)
-  foundry_map!
   foundry_map-mixed_woodland!
   irb
   ncs_rubocop_conf!

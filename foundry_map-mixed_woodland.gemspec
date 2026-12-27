@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
   spec.homepage = 'https://github.com/neilslater/foundry_map-mixed_woodland'
   spec.required_ruby_version = '>= 3.3.0'
   spec.licenses = %w[MIT CC0-1.0]
-  spec.metadata['allowed_push_host'] = 'https://localhost.invalid'
+  spec.metadata['allowed_push_host'] = 'https://rubygems.org'
   spec.metadata['rubygems_mfa_required'] = 'true'
   spec.metadata['source_code_uri'] = spec.homepage
   spec.metadata['changelog_uri'] = "#{spec.homepage}/blob/main/CHANGELOG.md"

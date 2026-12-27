@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-27)
 
 - Generate a woodland junction, a bend in a trail or an unbroken forest
   with the three example configurations. The README walks through making

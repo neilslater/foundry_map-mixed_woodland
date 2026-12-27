@@ -12,11 +12,11 @@ a battlemap and a Scene for **Foundry VTT v12**.
 
 The first Ruby example creates **Woodland Junction** on a 40 × 40 grid
 of five-foot squares. Prefer the command line?
-Use the [FoundryMap CLI walkthrough](https://github.com/neilslater/foundry_maps/blob/c17a42925ebb08dcfb35416accc6d6bd4ce81c8c/README.md#generate-your-first-map).
+Use the [FoundryMap CLI walkthrough](https://github.com/neilslater/foundry_maps/blob/v0.2.0/README.md#generate-your-first-map).
 
 ## Installation
 
-You need **Ruby 3.3 or later**, Bundler, Git, a C++17 compiler, Make,
+You need **Ruby 3.3 or later**, Bundler, a C++17 compiler, Make,
 `pkg-config` and ImageMagick 7 with PNG and WebP support. You can make
 and view the map on your computer without running Foundry.
 
@@ -32,23 +32,27 @@ bundle -v
 
 If `bundle` is missing, run `gem install bundler` with that Ruby active.
 
-**Version 0.2.0 is in preparation.** In a directory where you keep your
-projects, run this block once. It creates `woodland-demo`, writes a Gemfile
-and installs both gems from GitHub. No repository checkout is needed.
+In a directory where you keep your projects, run this block once. It
+creates `woodland-demo`, writes a Gemfile and installs the 0.2.0 releases
+of the generator and pack from RubyGems.
 
 ```sh
 mkdir woodland-demo && cd woodland-demo && cat > Gemfile <<'RUBY'
 source "https://rubygems.org"
 
-gem "foundry_map", github: "neilslater/foundry_maps",
-                   ref: "6d934e4031ee72c7fd6a7b93fa71e713c353c6e0"
-gem "foundry_map-mixed_woodland", github: "neilslater/foundry_map-mixed_woodland",
-                                  ref: "1e22f98238aad4918257e02ad2303f827c28d114"
+gem "foundry_map", "0.2.0"
+gem "foundry_map-mixed_woodland", "0.2.0"
 RUBY
 bundle install
 ```
 
 Keep `Gemfile.lock` so you can install the same versions again.
+
+To try the pack from a local checkout before it reaches RubyGems,
+replace its Gemfile entry with
+`gem "foundry_map-mixed_woodland", path: "../foundry_map-mixed_woodland"`
+and run `bundle install` again. This assumes the checkout sits beside
+`woodland-demo`.
 
 ## Generate your first map
 
@@ -154,17 +158,13 @@ Change `"seed": 1` to `"seed": 17` in `my-woods.json`. In a copy of
 `junction.rb` set `config: "my-woods.json"` and choose new output and
 Foundry folders. Existing output files are protected by default.
 
-See the [woodland guide](https://github.com/neilslater/foundry_maps/blob/c17a42925ebb08dcfb35416accc6d6bd4ce81c8c/examples/mixed-woodland.md) for
-[troubleshooting](https://github.com/neilslater/foundry_maps/blob/c17a42925ebb08dcfb35416accc6d6bd4ce81c8c/examples/mixed-woodland.md#troubleshooting), custom encounters and
+See the [woodland guide](https://github.com/neilslater/foundry_maps/blob/v0.2.0/examples/mixed-woodland.md) for
+[troubleshooting](https://github.com/neilslater/foundry_maps/blob/v0.2.0/examples/mixed-woodland.md#troubleshooting), custom encounters and
 replay. If the native build fails on macOS, check `xcrun --find clang++`
 and `pkg-config --modversion MagickCore`. If a Scene is missing images,
 check the two `_src` paths against the folder names under `Data`.
 
 ## Versions and compatibility
-
-When both gems are on RubyGems, keep the `source` line and replace the
-two GitHub entries with `gem "foundry_map", "0.2.0"` and
-`gem "foundry_map-mixed_woodland", "0.2.0"`. Run `bundle install` again.
 
 This pack loads `foundry_map` 0.2.0 or later. The API is experimental.
 Keep both gem versions, the seed, the configuration and `generation.json`
@@ -178,8 +178,8 @@ every resource and returns the pack identity and file checksums.
 
 ## Development
 
-The development bundle pins the core candidate by commit until 0.2.0
-is published. The packaged gem depends only on the minimum core version.
+The development lockfile uses `foundry_map` 0.2.0 from RubyGems, the
+oldest supported version.
 
 ```sh
 bin/setup
@@ -196,8 +196,8 @@ manifest and example combinations and check both require orders. Run `bundle exe
 
 CI runs on pushes to main, pull requests and a monthly schedule. It tests
 Ruby 3.3, 3.4 and 4.0 on macOS with the minimum core and runs quality
-checks once on Ruby 4.0. After the Git pin is removed, CI also resolves
-the latest released core and verifies the loaded version before testing.
+checks once on Ruby 4.0. On each Ruby version, CI also resolves the
+latest released core and verifies the loaded version before testing.
 The shared `ncs_rubocop_conf` v0.2.1 policy supplies the base, Rake and
 RSpec profiles. Discuss any lint exceptions with the maintainer and record
 each approved exception with an immediately preceding `# RuboCop rationale:`.

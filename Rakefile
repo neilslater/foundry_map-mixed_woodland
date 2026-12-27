@@ -56,7 +56,7 @@ task package_check: :build do
   abort 'Unexpected gem licences' unless package.spec.licenses.sort == %w[CC0-1.0 MIT]
   core = Gem::Dependency.new('foundry_map', '>= 0.2.0')
   abort 'Expected only foundry_map >= 0.2.0 at runtime' unless package.spec.runtime_dependencies == [core]
-  abort 'Unexpected push host' unless package.spec.metadata['allowed_push_host'] == 'https://localhost.invalid'
+  abort 'Unexpected push host' unless package.spec.metadata['allowed_push_host'] == 'https://rubygems.org'
 end
 
 desc 'Run non-spec quality checks'

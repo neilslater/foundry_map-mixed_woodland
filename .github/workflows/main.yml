@@ -44,15 +44,11 @@ jobs:
           bundle exec ruby -rfoundry_map -e 'abort FoundryMap::VERSION unless FoundryMap::VERSION == "0.2.0"'
           bundle exec rake spec
 
-      - name: Test the latest core after switching to RubyGems
+      - name: Test the latest released core
         env:
           BUNDLE_FROZEN: "false"
           BUNDLE_DEPLOYMENT: "false"
         run: |
-          if grep -q 'neilslater/foundry_maps.git' Gemfile.lock; then
-            echo "Using the pinned core candidate until the first RubyGems release"
-            exit 0
-          fi
           bundle update foundry_map
           latest=$(ruby -e 'puts Gem.latest_version_for("foundry_map")')
           bundle exec ruby -rfoundry_map -e 'abort FoundryMap::VERSION unless FoundryMap::VERSION == ARGV.fetch(0)' "$latest"
