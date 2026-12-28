@@ -40,9 +40,10 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
 
+      # Ruby 4.1 can process -r before Bundler sets up the load path.
       - name: Test the minimum core
         run: |
-          bundle exec ruby -rfoundry_map -e 'abort FoundryMap::VERSION unless FoundryMap::VERSION == "0.2.0"'
+          bundle exec ruby -e 'require "foundry_map"; abort FoundryMap::VERSION unless FoundryMap::VERSION == "0.2.0"'
           bundle exec rake spec
 
       - name: Test the latest released core
@@ -52,7 +53,7 @@ jobs:
         run: |
           bundle update foundry_map
           latest=$(ruby -e 'puts Gem.latest_version_for("foundry_map")')
-          bundle exec ruby -rfoundry_map -e 'abort FoundryMap::VERSION unless FoundryMap::VERSION == ARGV.fetch(0)' "$latest"
+          bundle exec ruby -e 'require "foundry_map"; abort FoundryMap::VERSION unless FoundryMap::VERSION == ARGV.fetch(0)' "$latest"
           bundle exec rake spec
 
   quality:
